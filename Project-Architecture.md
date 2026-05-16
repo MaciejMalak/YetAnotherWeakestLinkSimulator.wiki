@@ -30,7 +30,10 @@ YetAnotherWeakestLinkSimulator/
 │   ├── questions_logic.py      # TUI-specific data handling
 │   └── terminal.py             # Main UI loop, rendering, & input handling
 ├── main.py                     # Application Entry Point
-└── properties.txt              # User-defined global settings
+├── participants.txt            # List of game participants (one per line)
+├── properties.txt              # User-defined global settings
+├── questions.txt               # Pool of questions and answers (Format: Q | A)
+└── README.md                   # Project overview and documentation
 ```
 
 ---
