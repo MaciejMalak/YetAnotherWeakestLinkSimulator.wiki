@@ -1,55 +1,47 @@
-# 📺 Welcome to YAWSS (Yet Another Weakest Link Simulator)
+# 🔗 Yet Another Weakest Link Simulator (YAWLS)
 
-Welcome to the official documentation for **YAWSS**! This project is a terminal-based simulator of the popular game show "The Weakest Link," written entirely in Python. It is designed to give the Host full control over custom game sessions (e.g., played with friends over voice communicators like Discord).
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=flat-square&logo=python)
+![Terminal](https://img.shields.io/badge/Interface-TUI-lightgrey?style=flat-square)
+![Discord](https://img.shields.io/badge/Integration-Discord_Webhooks-5865F2?style=flat-square&logo=discord)
+
+Welcome to **Yet Another Weakest Link Simulator (YAWLS)**! This project is a feature-rich, terminal-based (TUI) simulator inspired by the classic TV game show. It provides a comprehensive Host Panel for managing the game locally, while simultaneously broadcasting a live, dynamic HUD (Heads-Up Display) directly to a Discord server for the participants.
 
 ## ✨ Key Features
 
-* **Terminal User Interface (TUI):** A fully interactive, retro-style host panel powered by the `blessed` library.
-* **Dynamic Parsing:** Automatically loads custom questions and participant lists from simple text files.
-* **Game State Management:** Built-in core logic for handling correct/incorrect answer chains, banking money, and rotating players turn-by-turn.
-* ⏳ *Upcoming: Asynchronous countdown timer.*
-* ⏳ *Upcoming: Discord bot integration for sending questions directly to participants.*
-
----
+* **Interactive Host Panel (TUI):** Built with the `blessed` library, providing a clean, responsive terminal interface for the game host to read questions, manage the bank, and track the chain.
+* **Real-Time Discord HUD:** Seamlessly integrates with Discord via Webhooks. It pushes live game updates (current question, active participant, money banked) to a dedicated channel.
+* **Dynamic Message Updating:** Utilizes `PATCH` requests to update a single Discord message in real-time, preventing channel spam and ensuring a clean user experience.
+* **Native Timers:** Implements native Discord UNIX timestamps for localized, automatic countdowns that don't overload the host's network.
+* **Secure Configuration:** Employs environment-style key management to keep your private Discord webhooks secure and out of version control.
 
 ## 🚀 Quick Start
 
-### Prerequisites
-* Python 3.10 or newer
-* `blessed` library
+Follow these steps to get the simulator running on your local machine.
 
-### Installation
+### 1. Prerequisites
+Ensure you have Python 3 installed. Clone this repository and install the required dependencies:
+```bash
+git clone [https://github.com/YOUR_USERNAME/YetAnotherWeakestLinkSimulator.git](https://github.com/YOUR_USERNAME/YetAnotherWeakestLinkSimulator.git)
+cd YetAnotherWeakestLinkSimulator
+pip install -r requirements.txt
+```
 
-1. Clone the repository to your local machine:
-   `git clone https://github.com/YOUR_USERNAME/YAWSS.git`
+### 2. Configuration
+Before starting the game, you need to set up the questions, participants, and the Discord integration.
+1. Add your questions to `questions.txt`.
+2. Add your players to `participants.txt`.
+3. Set up your Discord Webhook (See the [Discord Setup Guide](wiki-link-here) for detailed instructions).
+4. **Important:** Create a `discord_key.txt` file in the root directory and paste your private webhook key inside to keep it safe from version control.
 
-2. Navigate to the project directory and install the required dependencies:
-   `pip install blessed`
+### 3. Run the Simulator
+Once configured, launch the Host Panel by running:
+```bash
+python main.py
+```
 
-3. Launch the game (always execute from the main file to ensure correct path resolution):
-   `python main.py`
+## 📖 Documentation & Wiki
 
----
-
-## ⚙️ Configuration (Game Files)
-
-Before running a session, make sure to set up your game files located in the root directory:
-
-* **`questions.txt`**: Your database of questions and answers. 
-* **`participants.txt`**: The roster of players. Enter one name or nickname per line. The game will automatically iterate through this list and loop back to the beginning when the round ends.
-
----
-
-## 🎮 Host Controls
-
-The Host manages the entire game flow using quick keyboard shortcuts. The interface reacts instantly without interrupting the game loop:
-
-| Key | Action | Description |
-| :--- | :--- | :--- |
-| `[Space]` | **Correct Answer** | Increases the chain, moves to the next player, and loads a new question. |
-| `[Backspace]` | **Incorrect Answer** | Breaks the chain (resets to 0), moves to the next player, and loads a new question. |
-| `[Enter]` | **BANK** | Secures the current chain amount into the main Bank. |
-| `[Q]` | **Quit** | Safely exits the TUI and closes the application. |
-
----
-*Developed as an educational and entertainment project.*
+To get the most out of YAWLS, please refer to our Wiki pages:
+* [⚙️ Discord Webhook Setup](wiki-link-here) - Learn how to safely connect the game to your server.
+* [🎮 Host Guide & Controls](wiki-link-here) - Master the terminal controls (Space, Backspace, Enter, Q) and game flow.
+* [🛠️ Project Architecture](wiki-link-here) - A deep dive into the code structure and logic behind the simulator.
